@@ -1242,6 +1242,30 @@ Gen-3 Alpha Turbo and Gen-4 Aleph were removed from the Runway API on
 
 ---
 
+### YouTube — Direct Upload (Publish)
+
+> **Free.** Uses the YouTube Data API v3 quota, not money.
+
+**Tools unlocked:** `youtube_upload`
+**Env var:** `YOUTUBE_CLIENT_SECRETS_FILE` (optional `YOUTUBE_TOKEN_FILE`)
+
+#### Setup
+
+1. In [Google Cloud Console](https://console.cloud.google.com/) create or pick a project and enable **YouTube Data API v3**
+2. Configure the OAuth consent screen and add your Google account as a test user
+3. **Credentials → Create credentials → OAuth client ID → Desktop app**, then download the JSON
+4. Add to `.env`: `YOUTUBE_CLIENT_SECRETS_FILE=/path/to/client_secret.json`
+5. Run once: `python -m tools.publishers.youtube_upload auth` — a browser opens; pick the channel. The refresh token is saved to `~/.config/openmontage/youtube_token.json` (override with `YOUTUBE_TOKEN_FILE`)
+
+#### Limits
+
+- Default quota is 10,000 units/day per project; a video upload is the most expensive call
+- **Unaudited API projects have every upload locked to private**, even when `public` is requested. Request the [YouTube API compliance audit](https://support.google.com/youtube/contact/yt_api_form) to publish publicly via the API. `youtube_upload` reports a warning when this happens
+- Custom thumbnails require a [verified channel](https://www.youtube.com/verify) and an image under 2 MB
+- While the consent screen is in "Testing", refresh tokens expire after 7 days — re-run `auth`, or publish the consent screen
+
+---
+
 ## Local Providers (Free, No API Key)
 
 These providers run entirely on your machine. No network, no API key, no cost. Some require a GPU.
@@ -1581,6 +1605,7 @@ These tools require only FFmpeg or Python packages — no GPU, no API key.
 | **Local Diffusion** | — (install only) | `local_diffusion` | Free (GPU required) |
 | **Modal** | `MODAL_LTX2_ENDPOINT_URL` | `ltx_video_modal` | Self-hosted cloud |
 | **ComfyUI** | optional server URL overrides | `comfyui_video` | Local GPU, or paid Partner Node credits |
+| **YouTube** | `YOUTUBE_CLIENT_SECRETS_FILE` (+ one-time `auth`) | `youtube_upload` | Free (API quota) |
 
 ---
 
@@ -1598,6 +1623,7 @@ How many providers cover each capability:
 | **Analysis** | — | WhisperX, Scene Detect, Frame Sampler, CLIP/BLIP-2 | All free |
 | **Enhancement** | — | Upscale, BG Remove, Face Enhance, Face Restore | All free |
 | **Avatar** | Kling Official | SadTalker, Wav2Lip | Local tools are free |
+| **Publish** | YouTube (`youtube_upload`) | Export bundle (`export_bundle`) | Both free |
 
 ---
 

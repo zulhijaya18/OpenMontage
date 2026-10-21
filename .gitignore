@@ -116,3 +116,7 @@ pytest-of-*/
 
 # GFPGAN/facexlib download face-detection weights to ./gfpgan/weights at runtime
 gfpgan/
+
+# YouTube OAuth secrets / tokens (youtube_upload)
+client_secret*.json
+youtube_token.json

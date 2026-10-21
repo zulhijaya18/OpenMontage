@@ -109,9 +109,9 @@ exports/
       concept.json          # Thumbnail concept (or the copied thumbnail image)
 ```
 
-`export_bundle` is a local, offline packager — it does not upload. A networked
-publisher (e.g. a YouTube uploader) would be a separate `publish`-capability
-provider.
+`export_bundle` is a local, offline packager — it does not upload. To publish
+straight to YouTube, use the `youtube_upload` provider (see "YouTube Upload"
+below).
 
 ### Step 6: Build Publish Log
 
@@ -162,6 +162,17 @@ Validate the publish_log against the schema and persist via checkpoint.
 - **Description keyword stuffing**: Write for humans first, search engines second. Natural language with keywords woven in.
 - **Forgetting the CTA**: Every description should end with a call to action.
 - **Wrong platform format**: YouTube descriptions differ from TikTok captions. Tailor to the target platform.
+
+---
+
+## YouTube Upload (Optional)
+
+If the user wants the video published directly to YouTube, read
+`skills/core/youtube-upload.md` and use the `youtube_upload` tool after the
+metadata (and `export_bundle`, if used) is ready. Show its `dry_run` and get
+explicit approval before uploading — the default privacy is **public**.
+Persist its `data["publish_log"]` entry and report `data["url"]` and any
+`data["warnings"]` to the user.
 
 ---
 

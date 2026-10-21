@@ -27,6 +27,17 @@ Produce `publish_log` with:
 
 ---
 
+## YouTube Upload (Optional)
+
+If the user wants the video published directly to YouTube, read
+`skills/core/youtube-upload.md` and use the `youtube_upload` tool after the
+metadata (and `export_bundle`, if used) is ready. Show its `dry_run` and get
+explicit approval before uploading — the default privacy is **public**.
+Persist its `data["publish_log"]` entry and report `data["url"]` and any
+`data["warnings"]` to the user.
+
+---
+
 ## Gate Reminder (Binding)
 
 This stage gates on human approval (`human_approval_default: true`). After review passes:

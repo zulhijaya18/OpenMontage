@@ -16,5 +16,7 @@ setup(
         "certifi>=2026.10.19",
         "google-genai>=1.0.0",
         "openai>=2.44.0",
+        "google-api-python-client>=2.100",
+        "google-auth-oauthlib>=1.2",
     ],
 )

@@ -10,6 +10,8 @@ certifi>=2026.10.19    # Updated trust roots after the eMudhra intermediate CA c
 google-auth>=2.0       # service-account auth for Google TTS + Imagen (Vertex AI)
 google-genai>=1.0.0    # Gemini Developer API clients for Lyria, Veo, and Gemini Omni
 openai>=2.44.0         # Videos API support for Sora 2
+google-api-python-client>=2.100  # YouTube Data API v3 (youtube_upload publisher)
+google-auth-oauthlib>=1.2         # OAuth installed-app flow for youtube_upload
 
 # Backlot - the living storyboard (local board server)
 fastapi>=0.110
