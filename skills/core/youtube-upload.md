@@ -35,7 +35,7 @@ surface this as an administrator setup request instead.
 | `description` | Prepared description + chapter lines (`0:00 - Intro` ...). First line must start at `0:00` for chapters to work |
 | `tags` | Keyword tags (combined ≤500 chars) |
 | `hashtags` | Appended to the description if missing; include `#shorts` for Shorts |
-| `thumbnail_path` | `projects/<id>/exports/thumbnails/thumbnail.png` (16:9) — for Shorts use the `-1080x1920` variant only if a vertical thumbnail was approved |
+| `thumbnail_path` | `projects/<id>/exports/thumbnails/thumbnail.png` (16:9). For Shorts this only sets the search/watch-page thumbnail, not the Shorts cover (see below) |
 | `subtitles_path` | `projects/<id>/assets/subtitles.srt` |
 | `caption_language` / `default_language` | Narration language (`id` for Bahasa Indonesia, `en` for English) |
 | `category_id` | `27` Education, `28` Science & Technology, `22` People & Blogs (default) |
@@ -44,6 +44,33 @@ surface this as an administrator setup request instead.
 
 **Shorts:** vertical (9:16) and ≤3 minutes is classified as a Short
 automatically; add `#shorts` to the title or description to be explicit.
+
+### Shorts cover is a manual step
+
+`thumbnails.set` succeeds on a Short, but YouTube only uses that image in
+search results and on the watch page. The vertical cover shown on the
+channel's Shorts tab and in the Shorts shelf is a separate picture the Data API
+cannot set, so it falls back to a frame of the video. The autoplaying Shorts
+feed never shows a thumbnail at all. Sending a 9:16 image through
+`thumbnails.set` does not help: on 2026-10-22, an upload with only a
+1080x1920 thumbnail still got a video frame as its Shorts cover
+(`i.ytimg.com/vi/<id>/oar2.jpg`), and its 16:9 thumbnail came out pillarboxed
+with blurred sides. Keep sending the 16:9 design. The tool adds a Shorts-cover warning
+after the upload, and `dry_run` returns the same text as `shorts_cover_note`.
+
+Tell the user before uploading, then hand them these steps with the
+approved 9:16 image (`exports/thumbnails/*_1080x1920.png`):
+
+1. Open the video in **YouTube Studio on desktop** → Details → Thumbnail and
+   upload the 9:16 image. Custom Shorts thumbnails are rolling out in stages
+   (reported for Partner Program channels first), so the option may be missing.
+2. Otherwise, in the **YouTube mobile app** → the Short → Edit → Thumbnail,
+   pick the strongest frame. Suggest a timestamp from the render, such as the
+   score card or the name lower third.
+3. Check the result on the channel's **Shorts tab**. The feed is not a valid test.
+
+To make step 2 useful, plan one frame in the Short that works as a cover,
+for example a hero card that holds for at least 1 s.
 
 ## Approval Protocol (Binding)
 
@@ -70,6 +97,8 @@ created a video already. Check the user's channel first.
     the video to private. Tell the user; they can publish manually in YouTube
     Studio or request the YouTube API compliance audit.
   - **thumbnail not set** — usually an unverified channel or an image over 2 MB.
+  - **Shorts cover** — the thumbnail was set but will not appear as the Shorts
+    cover; give the user the manual steps above.
   - **caption not uploaded** — the video is still live; captions can be added
     in YouTube Studio.
 - Quota: the default project quota is 10,000 units/day and an upload is the

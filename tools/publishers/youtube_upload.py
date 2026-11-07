@@ -16,12 +16,19 @@ which opens a browser consent screen and stores a refresh token at
 Note: Google locks videos uploaded by an *unaudited* API project to private,
 whatever `privacy_status` was requested. The tool reads back the resulting
 privacy status and reports a warning instead of claiming a public upload.
+
+Shorts: `thumbnails.set` succeeds but only changes the 16:9 thumbnail used in
+search and on the watch page. The vertical Shorts cover (channel Shorts tab,
+Shorts shelf) cannot be set through the Data API, so the tool warns whenever a
+thumbnail is set on a Short.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import random
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -45,6 +52,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     # captions.insert needs force-ssl; thumbnails.set accepts either.
     "https://www.googleapis.com/auth/youtube.force-ssl",
+    # Read-only channel analytics (views per day, CTR, retention) for performance reviews.
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
 DEFAULT_TOKEN_FILE = "~/.config/openmontage/youtube_token.json"
 
@@ -54,10 +63,34 @@ MAX_TAGS_CHARS = 500
 CHUNK_SIZE = 8 * 1024 * 1024
 MAX_UPLOAD_RETRIES = 8
 RETRYABLE_STATUS = {500, 502, 503, 504}
+SHORTS_MAX_SECONDS = 180
+SHORTS_COVER_WARNING = (
+    "Custom thumbnail was set, but YouTube does not use API thumbnails as the Shorts cover "
+    "(channel Shorts tab, Shorts shelf); that vertical cover cannot be set through the Data API. "
+    "Upload a 9:16 image in YouTube Studio on desktop (Details > Thumbnail) where custom Shorts "
+    "thumbnails are available, or pick a frame in the YouTube mobile app."
+)
 
 
 def _token_path() -> Path:
     return Path(os.environ.get("YOUTUBE_TOKEN_FILE") or DEFAULT_TOKEN_FILE).expanduser()
+
+
+def _probe_video(path: Path) -> Optional[tuple[int, int, float]]:
+    """(width, height, duration_seconds) via ffprobe, or None if it cannot be read."""
+    try:
+        out = subprocess.run(
+            [
+                "ffprobe", "-v", "error", "-select_streams", "v:0",
+                "-show_entries", "stream=width,height:format=duration", "-of", "json", str(path),
+            ],
+            capture_output=True, text=True, timeout=30, check=True,
+        ).stdout
+        info = json.loads(out)
+        stream = info["streams"][0]
+        return int(stream["width"]), int(stream["height"]), float(info["format"]["duration"])
+    except Exception:
+        return None
 
 
 def _client_secrets_path() -> Optional[Path]:
@@ -257,6 +290,14 @@ class YouTubeUpload(BaseTool):
             description = (description.rstrip() + "\n\n" + " ".join(missing)).strip()
         return description
 
+    def _is_short(self, inputs: dict[str, Any]) -> bool:
+        """A '#shorts' tag in the title/description, or a vertical video of at most 3 minutes."""
+        text = f"{inputs.get('title', '')} {self._full_description(inputs)}".lower()
+        if "#shorts" in text:
+            return True
+        probed = _probe_video(Path(inputs.get("video_path", "")).expanduser())
+        return bool(probed and probed[1] > probed[0] and probed[2] <= SHORTS_MAX_SECONDS)
+
     def _build_body(self, inputs: dict[str, Any]) -> dict[str, Any]:
         snippet: dict[str, Any] = {
             "title": inputs["title"].strip(),
@@ -289,6 +330,11 @@ class YouTubeUpload(BaseTool):
                 "request_body": self._build_body(inputs) if error is None else None,
                 "thumbnail_path": inputs.get("thumbnail_path"),
                 "subtitles_path": inputs.get("subtitles_path"),
+                "shorts_cover_note": (
+                    SHORTS_COVER_WARNING
+                    if error is None and inputs.get("thumbnail_path") and self._is_short(inputs)
+                    else None
+                ),
             }
         )
         return report
@@ -412,6 +458,8 @@ class YouTubeUpload(BaseTool):
                     media_body=self._media(Path(inputs["thumbnail_path"]).expanduser()),
                 ).execute()
                 thumbnail_set = True
+                if self._is_short(inputs):
+                    warnings.append(SHORTS_COVER_WARNING)
             except Exception as exc:
                 warnings.append(
                     f"Thumbnail not set ({exc}). Custom thumbnails need a verified channel "

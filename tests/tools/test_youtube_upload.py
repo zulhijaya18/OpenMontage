@@ -132,7 +132,8 @@ def test_successful_upload_with_thumbnail_and_captions(tmp_path, patched):
     assert result.data["url"] == "https://youtu.be/abc123XYZ"
     assert result.data["thumbnail_set"] is True
     assert result.data["caption_uploaded"] is True
-    assert result.data["warnings"] == []
+    # '#shorts' makes this a Short, so the API thumbnail is not its Shorts cover.
+    assert result.data["warnings"] == [yt_module.SHORTS_COVER_WARNING]
 
     log = result.data["publish_log"]
     validate_artifact("publish_log", log)
@@ -169,6 +170,33 @@ def test_thumbnail_and_caption_failures_are_warnings(tmp_path, patched):
     assert result.data["caption_uploaded"] is False
     assert len(result.data["warnings"]) == 2
     assert "verified channel" in result.data["warnings"][0]
+
+
+@pytest.mark.parametrize(
+    "probed, expect_warning",
+    [((1080, 1920, 41.0), True), ((1920, 1080, 41.0), False), ((1080, 1920, 600.0), False), (None, False)],
+)
+def test_shorts_cover_warning_from_video_shape(tmp_path, patched, monkeypatch, probed, expect_warning):
+    monkeypatch.setattr(yt_module, "_probe_video", lambda path: probed)
+    video = _make_file(tmp_path / "final.mp4")
+    thumb = _make_file(tmp_path / "thumb.png", b"\x89PNG")
+    inputs = {"video_path": str(video), "title": "T", "thumbnail_path": str(thumb)}
+
+    result = YouTubeUpload().execute(inputs)
+    assert result.success is True
+    assert result.data["thumbnail_set"] is True
+    assert (yt_module.SHORTS_COVER_WARNING in result.data["warnings"]) is expect_warning
+
+    note = YouTubeUpload().dry_run(inputs)["shorts_cover_note"]
+    assert (note == yt_module.SHORTS_COVER_WARNING) is expect_warning
+
+
+def test_no_shorts_cover_warning_without_thumbnail(tmp_path, patched, monkeypatch):
+    monkeypatch.setattr(yt_module, "_probe_video", lambda path: (1080, 1920, 41.0))
+    video = _make_file(tmp_path / "final.mp4")
+    inputs = {"video_path": str(video), "title": "T", "hashtags": ["shorts"]}
+    assert YouTubeUpload().execute(inputs).data["warnings"] == []
+    assert YouTubeUpload().dry_run(inputs)["shorts_cover_note"] is None
 
 
 def test_privacy_downgrade_warns(tmp_path, patched):
