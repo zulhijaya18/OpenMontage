@@ -1,0 +1,96 @@
+# CourtLore — faceless NBA documentary look (black, basketball orange, white).
+# First project: projects/how-stephen-curry-changed-basketball (16:9, HyperFrames).
+identity:
+  name: courtlore
+  category: custom
+  mood: cinematic, confident, numbers-first sports documentary
+  pace: moderate
+  best_for: "Faceless NBA mini-documentaries: player stories, records, what-ifs. Long-form 16:9 and Shorts 9:16."
+
+visual_language:
+  color_palette:
+    primary: ["#0B0B0D", "#FF6A13"]
+    accent: ["#FFFFFF", "#FFB27A"]
+    background: "#0B0B0D"
+    text: "#FFFFFF"
+    muted: "#8A8F98"
+  composition: "Real footage/photos stay full-bleed and primary; data lives on dark court-line graphics (thin white court lines, glowing orange three-point arc). Counters and stat cards are large, centered or lower-left; max 2 concurrent overlays; lower-thirds sit above the caption band. Footage is color-graded slightly cool/dark with a subtle vignette so orange overlays pop."
+  texture: "Dark hardwood-court graphics, thin vector lines, soft orange glow on the arc only, light film grain over footage. No gradients on cards, no glassmorphism."
+
+typography:
+  headings:
+    font: "Oswald"
+    weight: 700
+    tracking: "0.01em"
+  body:
+    font: "Inter"
+    weight: 600
+    line_height: 1.25
+  stat_card:
+    font: "Oswald"
+    weight: 700
+    size_multiplier: 4
+  scale_system: "perfect_fourth"
+  weight_matrix:
+    title: 700
+    heading: 700
+    body: 600
+    caption: 700
+
+motion:
+  transitions: [cut, whip-dissolve, arc-wipe]
+  animation_style: "Counters tick up with ease-out; arcs draw on with a glowing leading dot; shot-chart dots pop in on the beat; footage uses slow push-ins or parallax on photos. Overlays are timed to spoken words (whisper timestamps)."
+  pacing_rules:
+    min_scene_hold_seconds: 3
+    max_scene_hold_seconds: 18
+    text_card_hold_seconds: 2.5
+    stat_card_hold_seconds: 3
+    transition_duration_seconds: 0.3
+  entrance: "fade-up with slight scale (0.96 -> 1) or counter tick"
+  exit: "hard cut with the scene"
+
+audio:
+  voice_style: "US English documentary narrator, confident and clear, no hype; Gemini TTS via OpenRouter, voice chosen from a 3-voice sample."
+  music_mood: "cinematic instrumental, restrained, builds slowly; CC0 from Freesound"
+  music_volume: 0.12
+  sfx_style: "subtle swish on arc draws, soft tick on counters"
+  ducking_threshold_db: -18
+
+asset_generation:
+  image_prompt_prefix: "dark basketball arena, cinematic low-key lighting, orange accent light, no logos, no text, no recognizable real person, "
+  image_negative_prompt: "text, letters, words, logos, watermark, real celebrity face, jersey numbers, extra limbs"
+  consistency_anchors:
+    - "AI filler is non-identifiable silhouettes only; never depict Curry or any real player"
+    - "All on-screen text and numbers come from HyperFrames, never from image/video models"
+    - "Every real clip is <=5 s, annotated, and marked swappable with a data-graphic fallback"
+
+overlays:
+  stat_card:
+    bg: "#0B0B0D"
+    text: "#FFFFFF"
+    border: "#FF6A13"
+    radius: 12
+  key_term:
+    bg: "#FF6A13"
+    text: "#0B0B0D"
+    radius: 8
+
+quality_rules:
+  - "Source footage/photo stays visually primary; max 2 concurrent overlays"
+  - "Captions: 2-4 word phrases at the bottom, no punctuation, orange keywords/numbers"
+  - "Every statistic on screen matches the verified script (fact_sources)"
+  - "No CTA anywhere; end card is logo + 'The Stories Behind the Game.'"
+  - "Each real clip <=5 s with a pre-planned fallback; never a continuous highlight"
+  - "Thumbnail: 'HE CHANGED THE NBA' large left, rights-safe Curry visual right, dark court + glowing arc"
+
+chart_palette:
+  - "#FF6A13"
+  - "#FFFFFF"
+  - "#FFB27A"
+  - "#8A8F98"
+  - "#2E86FF"
+
+color_rules:
+  harmony_type: "complementary"
+  contrast_validation: true
+  colorblind_safe: true

@@ -1,0 +1,88 @@
+asset_generation:
+  consistency_anchors:
+  - 'Background #09090d with warm white #f4f4f0 text'
+  - 'Lime #c8ff33 is the single main accent (progress, active caption word, stamps,
+    key numeral)'
+  - 'Yellow #fae16c / orange #fbb44b only for analog sticky notes'
+  - Anton uppercase headlines; Inter 800 captions with active word in lime
+  - Real source footage and screenshots, never stock or generated B-roll
+  image_prompt_prefix: ''
+audio:
+  music_mood: low-key bed under the speaker
+  music_volume: 0.12
+  voice_style: Original source speaker (real footage), voice fades 20ms per splice
+chart_palette:
+- '#c8ff33'
+- '#fae16c'
+- '#fbb44b'
+- '#f4f4f0'
+- '#8b8c9a'
+identity:
+  best_for: 'Vertical 9:16 opinion/review clips cut from real source footage: tech
+    news, product verdicts, ''AI update'' style Shorts'
+  category: custom
+  mood: punchy, analog-annotated, tech-news Short
+  name: snapgram-lime-sticky
+  pace: fast
+motion:
+  animation_style: 'Snap analog: stickies and stamps enter with low-damping spring
+    overshoot (damping ~8-9, stiffness 170-190, mass 0.7-0.8); headlines slide up
+    through a mask (expo-out); footage card resizes with cubic ease-in-out over 10
+    frames; progress line linear. Footage always hard-cuts on the voice, no soft transitions.'
+  pacing_rules:
+    max_scene_hold_seconds: 10.0
+    min_scene_hold_seconds: 1.0
+    transition_duration_seconds: 0.1
+  transitions:
+  - cut
+overlays:
+  key_term:
+    bg: '#c8ff33'
+    radius: 6
+    text: '#17171c'
+  stat_card:
+    bg: '#fae16c'
+    radius: 6
+    text: '#17171c'
+quality_rules:
+- Hook headline fully visible at frame 0; first caption word starts within 0.1s
+- Captions word-by-word, bottom edge at about 33% of frame height, never overlapping
+  the headline
+- Footage always hard-cuts with the voice; no soft transitions
+- 'Signature numeral swap (strike old value, stamp new one in lime) is rare: max 3
+  numerals and 2 stamps per clip'
+- One lime accent only; sticky colors reserved for analog notes
+- Keep the bottom of the frame clear for the Shorts UI
+- 'Wide (2:1) footage must stay legible in 9:16: use a card, never crop away document
+  text'
+- Closing CTA as a sticky note in the last 2 seconds
+typography:
+  body:
+    font: Inter
+    line_height: 1.2
+    weight: 800
+  headings:
+    font: Anton
+    tracking: 0.01em
+    weight: 400
+  weight_matrix:
+    body: 800
+    caption: 800
+    heading: 400
+    title: 400
+visual_language:
+  color_palette:
+    accent:
+    - '#fae16c'
+    - '#fbb44b'
+    background: '#09090d'
+    muted: '#8b8c9a'
+    primary:
+    - '#c8ff33'
+    text: '#f4f4f0'
+  composition: 'Fixed grid: tag + lime progress line on top, headline below, footage
+    card in the middle, captions at y1500-1650, bottom area left empty for Shorts
+    UI. Four layout variants: headline-top, card-top/headline-bottom, wide DOC card
+    + giant numeral, tilted card.'
+  texture: Flat near-black background, analog sticky notes (yellow/orange) as paper,
+    lime stamps; no decorative gradients, no glassmorphism

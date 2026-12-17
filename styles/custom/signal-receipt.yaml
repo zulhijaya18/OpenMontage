@@ -1,0 +1,103 @@
+identity:
+  name: signal-receipt
+  category: custom
+  mood: investigative, tactile, quietly confrontational
+  pace: fast
+  best_for: "Vertical 9:16 data-investigation Shorts built from claims, receipts, and numbers — myth-busting and evidence-led explainers"
+
+visual_language:
+  color_palette:
+    primary: ["#C8FF3D", "#F2EFE6"]
+    accent: ["#FF5C2B"]
+    background: "#0B0F14"
+    text: "#F2EFE6"
+    muted: "#8A8F86"
+  composition: "Evidence desk: full-bleed type, thermal receipt strips that feed in from the bottom, giant numerals treated as physical objects, one split-frame comparison per clip. Alternate paper (#F2EFE6) and ink (#0B0F14) backgrounds every 2 scenes; never sit on neutral grey."
+  texture: "Thermal receipt paper, photocopy grain, horizontal scan lines, rubber stamps (TERBUKTI / PALSU). No gradients, no glassmorphism, no glowing orbs."
+
+typography:
+  headings:
+    font: "Archivo Black"
+    weight: 400
+    tracking: "-0.02em"
+  body:
+    font: "Inter"
+    weight: 500
+    line_height: 1.25
+  code:
+    font: "IBM Plex Mono"
+    weight: 400
+  stat_card:
+    font: "Archivo Black"
+    weight: 400
+    size_multiplier: 4.5
+  scale_system: "major_third"
+  weight_matrix:
+    title: 400
+    heading: 400
+    body: 500
+    caption: 600
+
+motion:
+  transitions: [cut, mask-wipe-up, receipt-feed, stamp-in]
+  animation_style: "Hard, mechanical, evidence-first: text masked in from behind a edge, receipt strips feed upward with linear motion, stamps land with a short overshoot (damping 12, stiffness 220). Numbers count only when the figure is the point."
+  pacing_rules:
+    min_scene_hold_seconds: 1.2
+    max_scene_hold_seconds: 9
+    text_card_hold_seconds: 2.4
+    stat_card_hold_seconds: 2.0
+    transition_duration_seconds: 0.12
+  entrance: "mask-wipe from the reading edge, 6-10 frames"
+  exit: "hard cut — no fade-outs"
+
+audio:
+  voice_style: "Low, close-mic investigative narration; calm until the number lands, then a beat of silence"
+  music_mood: "minimal electronic pulse, 100-110 BPM, dark but not ominous, low bed"
+  music_volume: 0.1
+  sfx_style: "thermal printer chatter, paper slide, single stamp thud, dry tick on numerals"
+  ducking_threshold_db: -18
+
+asset_generation:
+  image_prompt_prefix: "high-contrast editorial photo of thermal receipt paper and printed data tables on a dark desk, single lime accent light, "
+  image_negative_prompt: "stock office people, blue corporate gradient, clip-art database icons, glowing network spheres, lens flare"
+  consistency_anchors:
+    - "Ink black #0B0F14 and paper #F2EFE6 alternate; never both dominant in one frame"
+    - "Lime #C8FF3D marks the verified figure; orange #FF5C2B marks the false claim"
+    - "IBM Plex Mono for every number and label; Archivo Black for every claim"
+    - "Receipt strips always enter from the bottom edge"
+  diagram_style: "mono line diagrams on ink, no rounded cards, nodes as small squares"
+
+overlays:
+  stat_card:
+    bg: "#F2EFE6"
+    text: "#0B0F14"
+    border: "#0B0F14"
+    radius: 0
+  key_term:
+    bg: "#C8FF3D"
+    text: "#0B0F14"
+    radius: 0
+  code_block:
+    bg: "#0B0F14"
+    text: "#F2EFE6"
+    highlight: "#C8FF3D"
+
+quality_rules:
+  - "Every number on screen names its source in small mono type"
+  - "No scene longer than 9 seconds without a visual change"
+  - "Text stays inside the 9:16 safe area, headline minimum 64px at 1080 width"
+  - "Lime is reserved for verified figures; orange only for the false claim"
+  - "Narration and on-screen text never repeat the same sentence word for word"
+  - "Keep the bottom 220px clear of the Shorts UI"
+  - "One stamp per clip maximum; stamps lose power when reused"
+
+chart_palette:
+  - "#C8FF3D"
+  - "#F2EFE6"
+  - "#FF5C2B"
+  - "#8A8F86"
+
+color_rules:
+  harmony_type: "complementary"
+  contrast_validation: true
+  colorblind_safe: true

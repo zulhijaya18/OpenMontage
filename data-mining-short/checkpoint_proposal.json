@@ -1,0 +1,637 @@
+{
+  "version": "1.0",
+  "project_id": "data-mining-short",
+  "pipeline_type": "animated-explainer",
+  "stage": "proposal",
+  "status": "awaiting_human",
+  "timestamp": "2026-10-23T11:53:27.070877+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": false,
+  "artifacts": {
+    "proposal_packet": {
+      "version": "1.0",
+      "concept_options": [
+        {
+          "id": "c1",
+          "title": "Bir, Popok, dan Mitos Data Mining",
+          "hook": "Cerita bir dan popok diajarkan di kampus bisnis seluruh dunia. Masalahnya: datanya tidak pernah membuktikannya.",
+          "narrative_structure": "myth_busting",
+          "visual_approach": "Identitas 'struk & bukti': latar tinta gelap, struk thermal yang mencetak teks, garis pindaian, cap besar TERBUKTI / PALSU. Tipografi grotesk berat untuk klaim, mono untuk angka.",
+          "suggested_playbook": "signal-receipt",
+          "target_audience": "Audiens umum Indonesia yang pernah dengar istilah data mining tapi tidak pernah tahu contoh nyatanya",
+          "target_platform": "youtube",
+          "target_duration_seconds": 60,
+          "key_points": [
+            "Studi Osco 1992 menganalisis 1,2 juta keranjang di 25 toko dan hanya menemukan korelasi tipis bir-popok antara pukul 17.00-19.00.",
+            "Korelasi 0,95 yang dikutip di mana-mana muncul karena peritel menata bir di sebelah popok setelah membaca cerita itu \u2014 mereka menciptakan sinyal yang lalu dipakai membuktikan sinyal.",
+            "Pola bukan bukti: data mining baru berguna setelah polanya diuji dan direplikasi."
+          ],
+          "core_message": "Pola bukan bukti. Data mining baru berguna setelah polanya diuji.",
+          "cta": "Simpan video ini sebelum kamu percaya grafik berikutnya.",
+          "tone": "Investigatif, cepat, sedikit sinis \u2014 seperti membongkar skandal kecil",
+          "grounded_in": [
+            "TDWI: studi Osco 1,2 juta keranjang, korelasi 17.00-19.00",
+            "TDWI: korelasi 0,95 diciptakan oleh penataan rak",
+            "Mitos 'data mining memberi prediksi instan'"
+          ],
+          "why_this_works": "Contoh data mining paling terkenal di dunia ternyata hoax yang edukatif. Ini memberi plot twist yang jarang ada di konten Indonesia dan langsung mengajarkan epistemic skeptisisme tanpa terasa menggurui."
+        },
+        {
+          "id": "c2",
+          "title": "60 Detik dari Struk ke Keputusan",
+          "hook": "Satu struk belanjamu masuk ke mesin yang mengubah 1,2 juta transaksi jadi satu keputusan.",
+          "narrative_structure": "journey",
+          "visual_approach": "Alur data gelap: node kecil, garis menyala, data mengalir dari struk ke tabel ke grafik ke keputusan. Kamera bergerak mengikuti aliran, bukan memotong scene.",
+          "suggested_playbook": "signal-receipt",
+          "target_audience": "Penonton yang ingin tahu 'sebenarnya kerjanya ngapain' tanpa masuk ke matematika",
+          "target_platform": "youtube",
+          "target_duration_seconds": 60,
+          "key_points": [
+            "Data mining adalah proses bertahap (CRISP-DM), bukan satu algoritma ajaib.",
+            "Empat tugas utamanya: asosiasi, clustering, klasifikasi, regresi.",
+            "Sebagian besar waktunya habis untuk membersihkan dan memvalidasi data, bukan menjalankan model."
+          ],
+          "core_message": "Data mining itu proses, bukan ramalan.",
+          "cta": "Kalau kamu pernah benci bagian cleaning, kamu sudah setengah data miner.",
+          "tone": "Tenang, presisi, seperti tur mesin",
+          "grounded_in": [
+            "CRISP-DM enam fase",
+            "Empat tipe tugas data mining",
+            "Studi 1,2 juta keranjang Osco"
+          ],
+          "why_this_works": "Menjawab pertanyaan nyata 'kerjanya ngapain' yang muncul di thread ELI5, dan memvisualkan proses abstrak sebagai perjalanan yang bisa diikuti dalam 60 detik."
+        },
+        {
+          "id": "c3",
+          "title": "Toko yang Tahu Sebelum Ayahnya",
+          "hook": "Sebuah toko mengirim kupon bayi ke seorang remaja. Ayahnya marah. Beberapa minggu kemudian, ayahnya tahu kenapa.",
+          "narrative_structure": "story",
+          "visual_approach": "Dokumenter redup: kertas buram, dokumen dengan bagian disensor, papan bukti, satu aksen merah. Kamera lambat, tipografi kecil, hening yang disengaja.",
+          "suggested_playbook": "signal-receipt",
+          "target_audience": "Audiens yang peduli privasi dan pernah merasa 'kok iklannya tahu banget'",
+          "target_platform": "youtube",
+          "target_duration_seconds": 60,
+          "key_points": [
+            "Tim data Target membangun pregnancy prediction score dari sekitar 25 produk yang dibeli pelanggan.",
+            "Model itu bekerja, tetapi membuat pelanggan merasa diawasi sampai Target harus menyamarkan kuponnya.",
+            "Di Indonesia, UU PDP memberi sanksi pidana 4-6 tahun dan denda Rp4-6 miliar, plus sanksi administratif hingga 2% pendapatan tahunan."
+          ],
+          "core_message": "Kalau kamu tidak tahu datamu dipakai untuk apa, kamu bukan pelanggan \u2014 kamu bahan tambang.",
+          "cta": "Cek izin aplikasi di HP-mu sekarang.",
+          "tone": "Intim, gelisah, tidak menghakimi",
+          "grounded_in": [
+            "Forbes/NYT: pregnancy prediction score ~25 produk",
+            "BDO: sanksi UU PDP Rp4-6 miliar dan 2% pendapatan",
+            "Pasar deteksi fraud Indonesia USD 1,24 miliar"
+          ],
+          "why_this_works": "Cerita Target adalah pintu masuk emosional paling kuat dari rasa ingin tahu ke hak privasi, dan menyambungkannya ke UU PDP membuatnya relevan untuk penonton Indonesia, bukan sekadar kisah Amerika."
+        },
+        {
+          "id": "c4",
+          "title": "AI Tidak Menggantikan Data Mining",
+          "hook": "Semua orang bilang AI sudah menggantikan data mining. Pasar data mining justru tumbuh 11% setahun.",
+          "narrative_structure": "data_narrative",
+          "visual_approach": "Editorial chart-forward: angka raksasa, bar chart yang tumbuh, dua kolom kontras (mining vs ML), grid koran. Warna kertas dan tinta dengan satu aksen neon.",
+          "suggested_playbook": "signal-receipt",
+          "target_audience": "Profesional muda dan mahasiswa yang merasa istilah data mining sudah usang",
+          "target_platform": "youtube",
+          "target_duration_seconds": 60,
+          "key_points": [
+            "Pasar data mining global USD 1,66 miliar pada 2026, diproyeksikan USD 2,82 miliar pada 2031 (CAGR 11,25%).",
+            "Data mining menemukan pola di data historis; machine learning membangun model untuk data baru. Keduanya bekerja bersama, bukan saling menggantikan.",
+            "Use case terbesarnya justru menempel di Indonesia: deteksi fraud keuangan bernilai USD 1,24 miliar pada 2025."
+          ],
+          "core_message": "AI adalah mesinnya; data mining adalah pekerjaan menyiapkan bahan bakarnya.",
+          "cta": "Follow kalau kamu mau tahu bagian data yang tidak pernah masuk berita AI.",
+          "tone": "Tegas, kontrarian, berbasis angka",
+          "grounded_in": [
+            "Mordor: pasar USD 1,66 miliar 2026, CAGR 11,25%",
+            "Bernard Marr: data mining vs machine learning",
+            "Ken Research: pasar fraud detection Indonesia USD 1,24 miliar"
+          ],
+          "why_this_works": "Menabrak asumsi umum bahwa data mining sudah mati, dengan angka pasar yang mudah diverifikasi. Cocok untuk audiens yang skeptis terhadap hype dan suka data."
+        }
+      ],
+      "selected_concept": {
+        "concept_id": "c1",
+        "rationale": "Rekomendasi agen: c1 punya plot twist paling kuat (mitos paling terkenal ternyata hoax) dan paling mudah dipahami dalam 60 detik tanpa latar belakang teknis. Menunggu pilihan final dari user.",
+        "modifications": []
+      },
+      "production_plan": {
+        "pipeline": "animated-explainer",
+        "playbook": "signal-receipt",
+        "stages": [
+          {
+            "stage": "research",
+            "tools": [],
+            "approach": "Selesai: 11 pencarian web, 9 data poin bersumber, 5 angle."
+          },
+          {
+            "stage": "proposal",
+            "tools": [],
+            "approach": "4 konsep, mood board, runtime, voice, musik, dan biaya diajukan untuk approval."
+          },
+          {
+            "stage": "script",
+            "tools": [],
+            "approach": "Naskah 60 detik (~150 kata) dengan hook 3 detik, satu ide per kalimat, dan arahan voice."
+          },
+          {
+            "stage": "scene_plan",
+            "tools": [],
+            "approach": "6-8 scene vertikal 1080x1920, satu beat per 6-9 detik, variasi tipe visual."
+          },
+          {
+            "stage": "assets",
+            "tools": [
+              {
+                "tool_name": "tts_selector",
+                "role": "Narasi bahasa Indonesia",
+                "provider": "gemini",
+                "available": true,
+                "estimated_cost_usd": 0.02,
+                "why_this_provider": "Gemini TTS mendukung style control dan intonasi investigatif; Google TTS Chirp 3 HD jadi cadangan."
+              },
+              {
+                "tool_name": "image_selector",
+                "role": "Tekstur/visual pendukung opsional (2-3 frame)",
+                "provider": "google_imagen",
+                "available": true,
+                "estimated_cost_usd": 0.08,
+                "why_this_provider": "Imagen 4 memberi tekstur kertas/struk yang konsisten; bisa dilewati untuk versi gratis."
+              },
+              {
+                "tool_name": "music_library",
+                "role": "Musik latar",
+                "provider": "local",
+                "available": true,
+                "estimated_cost_usd": 0.0,
+                "why_this_provider": "Track lokal sudah tersedia (99,7 detik), bebas biaya dan bebas lisensi."
+              }
+            ],
+            "approach": "Narasi per section, 0-3 gambar tekstur, musik dari library, semua output ke projects/data-mining-short/assets/.",
+            "fallback_if_unavailable": "Tanpa Imagen: komposisi murni tipografi dan shape (masih utuh). Tanpa Gemini TTS: Google TTS Chirp 3 HD id-ID."
+          },
+          {
+            "stage": "edit",
+            "tools": [
+              {
+                "tool_name": "subtitle_gen",
+                "role": "Subtitle terbakar, sinkron kata",
+                "provider": "openmontage",
+                "available": true,
+                "estimated_cost_usd": 0.0,
+                "why_this_provider": "Semua subtitle dibuat lokal dari naskah + timing narasi."
+              }
+            ],
+            "approach": "Timeline 60 detik tanpa gap, subtitle vertikal aman-area, ducking musik -18 dB saat narasi.",
+            "fallback_if_unavailable": "Subtitle manual dari timing TTS."
+          },
+          {
+            "stage": "compose",
+            "tools": [
+              {
+                "tool_name": "video_compose",
+                "role": "Render komposisi 1080x1920",
+                "provider": "hyperframes",
+                "available": true,
+                "estimated_cost_usd": 0.0,
+                "why_this_provider": "HyperFrames/GSAP paling natural untuk tipografi kinetik vertikal dan motion custom atelier."
+              }
+            ],
+            "approach": "Render HyperFrames 30fps 1080x1920, H.264 + AAC, lalu verifikasi ffprobe.",
+            "fallback_if_unavailable": "Blocker resmi: minta approval sebelum pindah runtime, tidak melakukan swap diam-diam."
+          },
+          {
+            "stage": "publish",
+            "tools": [
+              {
+                "tool_name": "export_bundle",
+                "role": "Paket ekspor + metadata",
+                "provider": "local",
+                "available": true,
+                "estimated_cost_usd": 0.0,
+                "why_this_provider": "Aset akhir dan metadata SEO dikemas lokal."
+              }
+            ],
+            "approach": "Metadata Shorts Indonesia, caption, hashtag, dan thumbnail frame.",
+            "fallback_if_unavailable": "Serahkan file final + teks metadata di chat."
+          }
+        ],
+        "quality_tradeoffs": [
+          {
+            "tradeoff": "Gemini TTS (~$0.02) vs Google TTS Chirp 3 HD (~$0.03)",
+            "recommendation": "Gemini TTS untuk ekspresi dan jeda yang bisa diarahkan",
+            "quality_impact": "Nada investigatif lebih meyakinkan; Chirp 3 HD lebih netral tapi sangat jernih"
+          },
+          {
+            "tradeoff": "Motion murni tanpa gambar ($0.00) vs 2-3 tekstur Imagen (~$0.08)",
+            "recommendation": "2 tekstur saja (struk dan kertas) untuk memberi kedalaman",
+            "quality_impact": "Tekstur membuat gerak terasa fisik; tanpa itu tetap tajam tapi lebih datar"
+          },
+          {
+            "tradeoff": "HyperFrames (custom motion) vs Remotion (scene stack siap pakai)",
+            "recommendation": "HyperFrames",
+            "quality_impact": "Tipografi kinetik dan transisi struk lebih khas; Remotion lebih cepat tapi terasa template"
+          }
+        ],
+        "alternative_paths": [
+          {
+            "description": "Gratis: tipografi + shape + musik library",
+            "total_cost_usd": 0.0,
+            "quality_level": "free",
+            "what_changes": "Tanpa gambar AI dan tanpa TTS cloud (pakai yang tersedia gratis), visual murni motion"
+          },
+          {
+            "description": "Standar: TTS Gemini + 2 tekstur Imagen + musik library",
+            "total_cost_usd": 0.1,
+            "quality_level": "standard",
+            "what_changes": "Tampilan yang direkomendasikan"
+          },
+          {
+            "description": "Premium: TTS + 4 gambar + 1 klip B-roll AI + musik Lyria",
+            "total_cost_usd": 0.45,
+            "quality_level": "premium",
+            "what_changes": "Menambah satu shot sinematik dan musik orisinal; lebih mahal dan lebih lama"
+          }
+        ],
+        "delivery_promise": {
+          "promise_type": "data_explainer",
+          "motion_required": true,
+          "source_required": false,
+          "tone_mode": "educational",
+          "quality_floor": "presentable",
+          "approved_fallback": null
+        },
+        "renderer_family": "explainer-data",
+        "render_runtime": "hyperframes",
+        "composition_mode": "atelier",
+        "art_direction": "Signal & Receipt \u2014 tinta gelap #0B0F14, kertas #F2EFE6, aksen lime sinyal #C8FF3D, peringatan oranye #FF5C2B. Tipografi: grotesk berat untuk klaim, mono untuk angka dan label data. Perangkat khas: struk thermal yang mencetak teks sendiri, garis pindai horizontal, cap 'TERBUKTI'/'PALSU', dan angka yang diperlakukan sebagai objek fisik.",
+        "taste_profile": {
+          "design_read": "Video ini harus terasa seperti investigasi data yang dibuka di atas meja: struk, angka, dan klaim yang saling bertabrakan. Bukan korporat, bukan lucu \u2014 tajam dan sedikit nakal.",
+          "visual_variance": 7,
+          "motion_intensity": 8,
+          "information_density": 6,
+          "palette_discipline": "Maksimal 3 warna + 1 aksen peringatan; latar bergantian kertas dan tinta, tidak pernah abu-abu netral.",
+          "layout_variation": "Ganti tata letak setiap 2 scene: full-bleed type, split struk, grid angka, satu frame hening.",
+          "reference_strategy": "Ambil energi explainer vertikal berpotongan cepat, tapi struktur bukti dari jurnalisme data \u2014 setiap klaim punya sumber yang bisa disebut di layar.",
+          "anti_patterns": [
+            "Stok footage orang menunjuk layar",
+            "Gradient biru ungu startup",
+            "Ikon clip-art database",
+            "Teks kecil yang tidak terbaca di 9:16",
+            "Animasi masuk yang seragam di setiap scene"
+          ],
+          "quality_gates": [
+            "Setiap klaim angka punya sumber yang disebut atau ditampilkan",
+            "Tidak ada scene lebih dari 9 detik tanpa perubahan visual",
+            "Teks aman-area 9:16, minimal 64px",
+            "Narasi dan teks tidak saling mengulang kata per kata"
+          ]
+        },
+        "music_source": {
+          "source_type": "user_library",
+          "track_path": "music_library/sub_clair-background-music-591220.mp3",
+          "provider": "local",
+          "mood_direction": "Pulsa elektronik minimal, 100-110 BPM, gelap tapi tidak mencekam; cukup rendah agar narasi dominan",
+          "estimated_cost_usd": 0.0
+        },
+        "voice_selection": {
+          "provider": "gemini",
+          "voice_id": "Charon",
+          "rationale": "Suara pria rendah dengan ketenangan yang bisa berubah jadi sinis \u2014 cocok untuk nada investigatif 60 detik. Alternatif: Google TTS id-ID Chirp 3 HD.",
+          "estimated_cost_usd": 0.02,
+          "delivery_style": "Pembawa cerita investigatif: tenang, dekat ke mikrofon, sesekali menahan jeda sebelum angka penting.",
+          "pacing_policy": "Hook 3 detik cepat, bagian bukti lebih lambat dengan jeda 0,3-0,5 detik sebelum angka, penutup satu tarikan napas tanpa akselerasi.",
+          "sample_approval_required": true
+        },
+        "decision_log_ref": "data-mining-short/decision_log.json"
+      },
+      "cost_estimate": {
+        "total_estimated_usd": 0.1,
+        "line_items": [
+          {
+            "tool": "gemini_tts",
+            "operation": "Narasi 60 detik (~150 kata)",
+            "quantity": 1,
+            "estimated_usd": 0.02,
+            "notes": "Perkiraan berdasarkan tarif TTS flash; bisa lebih murah"
+          },
+          {
+            "tool": "google_imagen",
+            "operation": "2 tekstur (struk, kertas)",
+            "quantity": 2,
+            "estimated_usd": 0.08,
+            "notes": "Imagen 4 ~$0.04/gambar; opsional"
+          },
+          {
+            "tool": "google_music",
+            "operation": "Musik latar",
+            "quantity": 0,
+            "estimated_usd": 0.0,
+            "notes": "Memakai track di music_library, tanpa biaya"
+          },
+          {
+            "tool": "video_compose",
+            "operation": "Render HyperFrames 1080x1920",
+            "quantity": 1,
+            "estimated_usd": 0.0,
+            "notes": "Render lokal"
+          }
+        ],
+        "budget_cap_usd": 1.0,
+        "budget_verdict": "within_budget",
+        "savings_options": [
+          "Lewati Imagen: hemat $0.08, visual murni motion",
+          "Pakai musik library (sudah dipilih): hemat ~$0.05 dibanding Lyria"
+        ]
+      },
+      "approval": {
+        "status": "pending",
+        "user_notes": "Menunggu pilihan konsep, runtime, composition mode, dan musik."
+      },
+      "metadata": {
+        "language": "id-ID",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "duration_seconds": 60,
+        "provisional": "render_runtime, composition_mode, voice, dan musik dicatat sebagai rekomendasi sampai user menyetujui.",
+        "research_brief": "projects/data-mining-short/artifacts/research_brief.json",
+        "art_direction_file": "styles/custom/signal-receipt.yaml"
+      }
+    },
+    "decision_log": {
+      "version": "1.0",
+      "project_id": "data-mining-short",
+      "decisions": [
+        {
+          "decision_id": "d-001",
+          "stage": "proposal",
+          "category": "pipeline_selection",
+          "subject": "Pipeline produksi",
+          "options_considered": [
+            {
+              "option_id": "animated-explainer",
+              "label": "animated-explainer",
+              "score": 0.95,
+              "reason": "Topik dijelaskan dari nol, butuh narasi + visual + musik + gate approval; pipeline production-grade"
+            },
+            {
+              "option_id": "animation",
+              "label": "animation",
+              "score": 0.55,
+              "reason": "Cocok untuk motion-first, tetapi tidak punya fase riset dan gate proposal",
+              "rejected_because": "Kehilangan grounding riset dan approval biaya"
+            },
+            {
+              "option_id": "cinematic",
+              "label": "cinematic",
+              "score": 0.25,
+              "reason": "Mood-led trailer, bukan explainer",
+              "rejected_because": "Tidak sesuai tujuan edukasi"
+            }
+          ],
+          "selected": "animated-explainer",
+          "reason": "Permintaan explainer topik dengan konsep, biaya, dan gate approval.",
+          "user_visible": true,
+          "confidence": 0.95
+        },
+        {
+          "decision_id": "d-002",
+          "stage": "proposal",
+          "category": "renderer_family_selection",
+          "subject": "Renderer family",
+          "options_considered": [
+            {
+              "option_id": "explainer-data",
+              "label": "explainer-data",
+              "score": 0.9,
+              "reason": "Inti cerita adalah angka, klaim, dan bukti \u2014 grammar data explainer paling tepat"
+            },
+            {
+              "option_id": "explainer-teacher",
+              "label": "explainer-teacher",
+              "score": 0.6,
+              "reason": "Bisa dipakai, tetapi terasa seperti kelas, bukan investigasi",
+              "rejected_because": "Nada yang diinginkan lebih tajam daripada pengajaran"
+            }
+          ],
+          "selected": "explainer-data",
+          "reason": "Video dibangun di atas data dan klaim yang diverifikasi.",
+          "user_visible": true,
+          "confidence": 0.85
+        },
+        {
+          "decision_id": "d-003",
+          "stage": "proposal",
+          "category": "render_runtime_selection",
+          "subject": "Composition runtime",
+          "options_considered": [
+            {
+              "option_id": "hyperframes",
+              "label": "HyperFrames (HTML/CSS/GSAP)",
+              "score": 0.9,
+              "reason": "Tipografi kinetik vertikal, transisi struk, dan motion custom atelier paling natural di HTML/GSAP"
+            },
+            {
+              "option_id": "remotion",
+              "label": "Remotion (React scenes)",
+              "score": 0.65,
+              "reason": "Scene stack siap pakai (text_card, stat_card, chart) dan caption word-level; tetapi terasa lebih template",
+              "rejected_because": "Rekomendasi sementara: motion custom lebih penting daripada scene stack; belum ditolak final, menunggu user"
+            },
+            {
+              "option_id": "ffmpeg",
+              "label": "FFmpeg only",
+              "score": 0.15,
+              "reason": "Hanya concat/trim; tidak bisa tipografi kinetik",
+              "rejected_because": "Tidak memenuhi janji motion-led"
+            }
+          ],
+          "selected": "hyperframes",
+          "reason": "Rekomendasi: motion tipografi dan transisi fisik adalah inti look video ini.",
+          "user_visible": true,
+          "confidence": 0.75
+        },
+        {
+          "decision_id": "d-004",
+          "stage": "proposal",
+          "category": "composition_mode",
+          "subject": "Composition authoring mode",
+          "options_considered": [
+            {
+              "option_id": "atelier",
+              "label": "Atelier (hand-authored)",
+              "score": 0.85,
+              "reason": "Satu deliverable hero; tema dan motion ditulis khusus untuk cerita ini"
+            },
+            {
+              "option_id": "templated",
+              "label": "Templated (stock scene types)",
+              "score": 0.4,
+              "reason": "Cepat dan murah, tetapi menghasilkan look yang sudah sering muncul",
+              "rejected_because": "Video ini butuh identitas visual sendiri (struk thermal, cap bukti) yang tidak ada di katalog"
+            }
+          ],
+          "selected": "atelier",
+          "reason": "Rekomendasi: satu video, satu tesis visual \u2014 atelier memberi distingsi.",
+          "user_visible": true,
+          "confidence": 0.8
+        },
+        {
+          "decision_id": "d-005",
+          "stage": "proposal",
+          "category": "playbook_selection",
+          "subject": "Visual style playbook",
+          "options_considered": [
+            {
+              "option_id": "custom:signal-receipt",
+              "label": "Signal & Receipt (custom)",
+              "score": 0.9,
+              "reason": "Diambil dari materi cerita: struk, tinta, cap bukti; membedakan dari explainer korporat"
+            },
+            {
+              "option_id": "flat-motion-graphics",
+              "label": "flat-motion-graphics",
+              "score": 0.6,
+              "reason": "Aman untuk Shorts, tetapi generik",
+              "rejected_because": "Tidak punya karakter khas topik"
+            },
+            {
+              "option_id": "clean-professional",
+              "label": "clean-professional",
+              "score": 0.4,
+              "reason": "Terlalu korporat untuk nada investigatif",
+              "rejected_because": "Menghilangkan ketegangan cerita"
+            }
+          ],
+          "selected": "custom:signal-receipt",
+          "reason": "Identitas visual diturunkan dari subjek (data, struk, bukti), bukan dari preset.",
+          "user_visible": true,
+          "confidence": 0.75
+        },
+        {
+          "decision_id": "d-006",
+          "stage": "proposal",
+          "category": "concept_selection",
+          "subject": "Konsep cerita",
+          "options_considered": [
+            {
+              "option_id": "c1",
+              "label": "Bir, Popok, dan Mitos Data Mining",
+              "score": 0.9,
+              "reason": "Plot twist paling kuat dan paling mudah dipahami dalam 60 detik"
+            },
+            {
+              "option_id": "c2",
+              "label": "60 Detik dari Struk ke Keputusan",
+              "score": 0.75,
+              "reason": "Menjelaskan proses dengan jujur, tetapi kurang emosional"
+            },
+            {
+              "option_id": "c3",
+              "label": "Toko yang Tahu Sebelum Ayahnya",
+              "score": 0.8,
+              "reason": "Emosi dan privasi kuat, relevan dengan UU PDP"
+            },
+            {
+              "option_id": "c4",
+              "label": "AI Tidak Menggantikan Data Mining",
+              "score": 0.7,
+              "reason": "Kontrarian berbasis angka, tetapi butuh penonton yang peduli data"
+            }
+          ],
+          "selected": "c1",
+          "reason": "Rekomendasi agen; menunggu pilihan user.",
+          "user_visible": true,
+          "user_approved": false,
+          "confidence": 0.7
+        },
+        {
+          "decision_id": "d-007",
+          "stage": "proposal",
+          "category": "voice_selection",
+          "subject": "Narration TTS provider",
+          "options_considered": [
+            {
+              "option_id": "gemini",
+              "label": "Gemini TTS (Charon)",
+              "score": 0.9,
+              "reason": "Style control + suara rendah yang bisa dibuat sinis; sesuai nada investigatif"
+            },
+            {
+              "option_id": "google_tts",
+              "label": "Google TTS Chirp 3 HD (id-ID)",
+              "score": 0.75,
+              "reason": "Sangat jernih dan banyak pilihan voice, tetapi lebih netral"
+            },
+            {
+              "option_id": "inworld",
+              "label": "Inworld TTS",
+              "score": 0.65,
+              "reason": "Baik untuk karakter, kurang untuk narasi dokumenter"
+            }
+          ],
+          "selected": "gemini",
+          "reason": "Ekspresi dan jeda bisa diarahkan; sample approval wajib sebelum batch.",
+          "user_visible": true,
+          "confidence": 0.75
+        },
+        {
+          "decision_id": "d-008",
+          "stage": "proposal",
+          "category": "music_source",
+          "subject": "Music bed",
+          "options_considered": [
+            {
+              "option_id": "user_library",
+              "label": "music_library/sub_clair-background-music-591220.mp3",
+              "score": 0.85,
+              "reason": "Sudah tersedia, 99,7 detik, bebas biaya dan lisensi"
+            },
+            {
+              "option_id": "ai_generated",
+              "label": "Google Lyria 3.5",
+              "score": 0.7,
+              "reason": "Bisa dibuat sesuai mood, tetapi menambah biaya dan waktu",
+              "rejected_because": "Library sudah cukup dan gratis"
+            },
+            {
+              "option_id": "none",
+              "label": "Tanpa musik",
+              "score": 0.3,
+              "reason": "Fokus narasi, tetapi terasa kering di Shorts",
+              "rejected_because": "Musik menaikkan retensi"
+            }
+          ],
+          "selected": "user_library",
+          "reason": "Gratis, sudah ada, dan cukup untuk bed narasi.",
+          "user_visible": true,
+          "confidence": 0.7
+        }
+      ]
+    }
+  },
+  "style_playbook": "signal-receipt",
+  "review": {
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "suggestion",
+        "note": "4 konsep memakai struktur berbeda (myth_busting, journey, story, data_narrative) dan grounded di temuan berbeda."
+      },
+      {
+        "severity": "nitpick",
+        "note": "Biaya TTS/Imagen memakai tarif publik, bukan metadata registry; akan direkonsiliasi di stage assets."
+      }
+    ]
+  },
+  "cost_snapshot": {
+    "total_spent_usd": 0.0,
+    "estimated_usd": 0.1
+  },
+  "metadata": {
+    "gate": "proposal"
+  }
+}

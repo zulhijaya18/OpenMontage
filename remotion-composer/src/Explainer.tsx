@@ -312,6 +312,13 @@ export interface ExplainerProps {
     bottomOffset?: number;
   };
   captionProps?: CaptionProps; // extra CaptionOverlay props, applied last
+  // Caption box bottom edge, as % of frame height from the bottom (default: legacy 80px).
+  captionBottomOffsetPercent?: number;
+  // Optional caption style overrides (defaults keep the 6-word boxed captions).
+  captionWordsPerPage?: number;
+  captionFontSize?: number;
+  captionBackgroundColor?: string;
+  captionOutline?: boolean;
   audio?: AudioConfig;
 }
 
@@ -430,6 +437,7 @@ const VideoScene: React.FC<{
   transitionDuration?: number;
   sceneDurationSeconds: number;
   backgroundColor?: string;
+  vignette?: boolean;
 }> = ({
   src,
   startFrom = 0,
@@ -438,6 +446,7 @@ const VideoScene: React.FC<{
   transitionDuration,
   sceneDurationSeconds,
   backgroundColor = "#0F172A",
+  vignette = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -476,7 +485,7 @@ const VideoScene: React.FC<{
         }}
         muted
       />
-      <Vignette />
+      {vignette && <Vignette />}
     </AbsoluteFill>
   );
 };
@@ -771,6 +780,7 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
         transitionDuration={cut.transition_duration}
         sceneDurationSeconds={cut.out_seconds - cut.in_seconds}
         backgroundColor={cut.backgroundColor}
+        vignette={cut.vignette ?? true}
       />,
     );
   }
@@ -845,7 +855,17 @@ const OverlayRenderer: React.FC<{ overlay: Overlay; theme: ThemeConfig }> = ({
 // ---------------------------------------------------------------------------
 
 export const Explainer: React.FC<ExplainerProps> = (props) => {
-  const { cuts, overlays, captions, audio } = props;
+  const {
+    cuts,
+    overlays,
+    captions,
+    audio,
+    captionBottomOffsetPercent,
+    captionWordsPerPage,
+    captionFontSize,
+    captionBackgroundColor,
+    captionOutline,
+  } = props;
   const { fps, durationInFrames } = useVideoConfig();
 
   // Resolve theme from props — playbook name, theme name, or custom themeConfig
@@ -886,12 +906,14 @@ export const Explainer: React.FC<ExplainerProps> = (props) => {
       {captions && captions.length > 0 && (
         <CaptionOverlay
           words={captions}
-          wordsPerPage={props.captionStyle?.wordsPerPage ?? 6}
-          fontSize={props.captionStyle?.fontSize ?? 42}
+          wordsPerPage={props.captionStyle?.wordsPerPage ?? captionWordsPerPage ?? 6}
+          fontSize={props.captionStyle?.fontSize ?? captionFontSize ?? 42}
           bottomOffset={props.captionStyle?.bottomOffset ?? 80}
           color={theme.textColor}
           highlightColor={theme.captionHighlightColor}
-          backgroundColor={theme.captionBackgroundColor}
+          backgroundColor={captionBackgroundColor ?? theme.captionBackgroundColor}
+          bottomOffsetPercent={captionBottomOffsetPercent}
+          outline={captionOutline ?? false}
           {...props.captionProps}
         />
       )}

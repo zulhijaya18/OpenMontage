@@ -43,6 +43,11 @@ type CaptionOverlayProps = {
   boxStyle?: React.CSSProperties; textStyle?: React.CSSProperties;
   wordStyle?: React.CSSProperties; inactiveWordStyle?: React.CSSProperties;
   wordPop?: { scale: number; damping?: number; stiffness?: number };
+  // Distance from the bottom edge of the frame to the bottom of the caption
+  // box, as a percentage of the frame height. Defaults to the legacy 80px.
+  bottomOffsetPercent?: number;
+  // Draw a dark outline + drop shadow on the words (for captions without a box).
+  outline?: boolean;
 };
 export type CaptionProps = Partial<CaptionOverlayProps>; // for compositions to forward
 
@@ -59,6 +64,19 @@ function detectDirection(words: WordCaption[]): "ltr" | "rtl" {
     else if (LTR_CHAR.test(w.word)) ltr++;
   }
   return rtl > ltr ? "rtl" : "ltr";
+}
+
+// Solid outline built from 16 offset shadows plus a soft drop shadow, so
+// captions stay legible without a background box.
+function outlineShadow(fontSize: number): string {
+  const r = Math.max(2, Math.round(fontSize / 18));
+  const parts: string[] = [];
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    parts.push(`${(Math.cos(a) * r).toFixed(1)}px ${(Math.sin(a) * r).toFixed(1)}px 0 rgba(0,0,0,0.95)`);
+  }
+  parts.push("0 6px 14px rgba(0,0,0,0.8)");
+  return parts.join(", ");
 }
 
 interface CaptionPage {
@@ -98,9 +116,12 @@ const PageRenderer: React.FC<{
   direction: "ltr" | "rtl";
   bottomOffset: number;
   look: CaptionProps;
-}> = ({ page, fontSize, color, highlightColor, backgroundColor, fontFamily, wordSeparator, direction, bottomOffset, look }) => {
+  bottomOffsetPercent?: number;
+  outline?: boolean;
+}> = ({ page, fontSize, color, highlightColor, backgroundColor, fontFamily, wordSeparator, direction, bottomOffset, look, bottomOffsetPercent, outline }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, height } = useVideoConfig();
+  const bottomPx = bottomOffsetPercent != null ? (height * bottomOffsetPercent) / 100 : bottomOffset;
 
   const currentMs = page.startMs + (frame / fps) * 1000;
 
@@ -108,7 +129,7 @@ const PageRenderer: React.FC<{
   const entrance = spring({
     frame,
     fps,
-    config: { damping: 18, stiffness: 120 },
+    config: outline ? { damping: 12, stiffness: 320 } : { damping: 18, stiffness: 120 },
   });
 
   return (
@@ -116,15 +137,17 @@ const PageRenderer: React.FC<{
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: bottomOffset,
+        paddingBottom: bottomPx,
       }}
     >
       <div
         dir={direction}
         style={{
           direction,
-          opacity: entrance,
-          transform: `translateY(${interpolate(entrance, [0, 1], [20, 0])}px)`,
+          opacity: outline ? 1 : entrance,
+          transform: outline
+            ? `scale(${interpolate(entrance, [0, 1], [0.8, 1])})`
+            : `translateY(${interpolate(entrance, [0, 1], [20, 0])}px)`,
           backgroundColor,
           borderRadius: 12,
           padding: "14px 28px",
@@ -159,9 +182,11 @@ const PageRenderer: React.FC<{
                     whiteSpace: "nowrap",
                     color: isActive ? highlightColor : isPast ? color : `${color}99`,
                     transition: "none", // CSS transitions forbidden in Remotion
-                    textShadow: isActive
-                      ? `0 0 20px ${highlightColor}66, 0 2px 4px rgba(0,0,0,0.5)`
-                      : "0 2px 4px rgba(0,0,0,0.5)",
+                    textShadow: outline
+                      ? outlineShadow(fontSize)
+                      : isActive
+                        ? `0 0 20px ${highlightColor}66, 0 2px 4px rgba(0,0,0,0.5)`
+                        : "0 2px 4px rgba(0,0,0,0.5)",
                     ...look.wordStyle,
                     ...(!isActive && !isPast ? look.inactiveWordStyle : {}),
                     ...(pop !== undefined ? { transform: `scale(${1 + (look.wordPop!.scale - 1) * pop})` } : {}),
@@ -190,6 +215,8 @@ export const CaptionOverlay: React.FC<CaptionOverlayProps> = ({
   wordSeparator = " ",
   direction = "auto",
   bottomOffset = 80,
+  bottomOffsetPercent,
+  outline = false,
   ...look
 }) => {
   const { fps } = useVideoConfig();
@@ -220,6 +247,8 @@ export const CaptionOverlay: React.FC<CaptionOverlayProps> = ({
               direction={resolvedDirection}
               bottomOffset={bottomOffset}
               look={look}
+              bottomOffsetPercent={bottomOffsetPercent}
+              outline={outline}
             />
           </Sequence>
         );

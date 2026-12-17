@@ -1,0 +1,418 @@
+{
+  "version": "1.0",
+  "project_id": "data-mining-short",
+  "pipeline_type": "animated-explainer",
+  "stage": "research",
+  "status": "completed",
+  "timestamp": "2026-10-23T11:50:58.122806+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "research_brief": {
+      "version": "1.0",
+      "topic": "Data mining untuk audiens umum Indonesia (Shorts 60 detik)",
+      "research_date": "2026-10-23",
+      "landscape": {
+        "existing_content": [
+          {
+            "title": "Data Mining: How You're Revealing More Than You Think",
+            "url": "https://www.youtube.com/watch?v=7rs0i-9nOjo",
+            "source": "youtube",
+            "angle": "Privacy wake-up call: aktivitas digital kita sendiri adalah bahan tambang",
+            "what_it_covers": "Apa itu data mining, contoh sehari-hari, kekhawatiran privasi",
+            "what_it_misses": "Tidak menjelaskan proses teknis maupun bagaimana pola diverifikasi",
+            "engagement_signal": "258K views"
+          },
+          {
+            "title": "What is Data Mining - A Complete Beginner's Guide",
+            "url": "https://www.geeksforgeeks.org/blogs/what-is-data-mining-a-complete-beginners-guide",
+            "source": "blog",
+            "angle": "Definisi + 7 langkah proses + tipe data mining",
+            "what_it_covers": "Alur collect-ETL-preprocess-mine-evaluate, arsitektur, jenis prescriptive/predictive",
+            "what_it_misses": "Kering, tanpa cerita, tanpa contoh yang menempel di kepala",
+            "engagement_signal": "Artikel rujukan mahasiswa"
+          },
+          {
+            "title": "What is Data Mining?",
+            "url": "https://www.ibm.com/think/topics/data-mining",
+            "source": "blog",
+            "angle": "Definisi enterprise + use case bisnis",
+            "what_it_covers": "Definisi, churn/fraud/market basket analysis, text mining",
+            "what_it_misses": "Nada korporat, tidak menyentuh mitos populer atau konteks Indonesia",
+            "engagement_signal": "Halaman otoritatif vendor"
+          },
+          {
+            "title": "How Data Mining Works: A Guide",
+            "url": "https://www.tableau.com/learn/articles/what-is-data-mining",
+            "source": "blog",
+            "angle": "Proses: cleaning, finding patterns, modeling, testing",
+            "what_it_covers": "Definisi proses, risiko salah pakai, kebingungan dengan analytics",
+            "what_it_misses": "Tidak memberi contoh kegagalan yang dramatis; tidak ada visual motion",
+            "engagement_signal": "Artikel SEO Tableau"
+          },
+          {
+            "title": "The Beer & Diapers Myth: Data Mining, Correlation vs Causation & Market Basket Analysis Explained",
+            "url": "https://www.youtube.com/watch?v=V1wCmqyxjY4",
+            "source": "youtube",
+            "angle": "Membongkar mitos bir-popok sebagai pelajaran korelasi vs kausalitas",
+            "what_it_covers": "Sejarah cerita, studi 1,2 juta keranjang Osco, korelasi tipis, mengapa cerita menyebar",
+            "what_it_misses": "148 views, durasi panjang, tidak ada versi 60 detik berbahasa Indonesia",
+            "engagement_signal": "148 views, dipublikasikan April 2026"
+          },
+          {
+            "title": "ELI5: Datamining / What is data mining",
+            "url": "https://www.reddit.com/r/explainlikeimfive/comments/9rdt8v/eli5_datamining",
+            "source": "reddit",
+            "angle": "Penjelasan awam: mencari pola di data besar",
+            "what_it_covers": "Definisi sederhana, kebingungan soal 'big data'",
+            "what_it_misses": "Tidak menjawab kebingungan dengan bitcoin mining dan machine learning",
+            "engagement_signal": "Thread berulang sejak 2016"
+          }
+        ],
+        "saturated_angles": [
+          "Definisi kamus 'data mining adalah proses mengekstrak pola dari data besar'",
+          "Listicle use case: churn, fraud, market basket, tanpa cerita",
+          "Framing 'big data = minyak baru' yang sudah usang",
+          "Penjelasan CRISP-DM langkah 1-6 tanpa contoh nyata"
+        ],
+        "underserved_gaps": [
+          "Hampir tidak ada konten Indonesia 60 detik yang membongkar mitos bir-popok dan menunjukkan bahwa korelasi itu bisa diciptakan sendiri oleh peritel",
+          "Kebingungan publik antara data mining, machine learning, dan bitcoin mining jarang dijawab dalam satu video pendek",
+          "Sisi privasi jarang dikaitkan dengan UU PDP dan sanksi riil di Indonesia",
+          "Tidak ada yang menjelaskan bahwa sebagian besar pekerjaan data mining adalah membersihkan data, bukan menjalankan algoritma"
+        ]
+      },
+      "trending": {
+        "recent_developments": [
+          {
+            "headline": "Pasar data mining global tumbuh dua digit saat hype AI memuncak",
+            "url": "https://www.mordorintelligence.com/industry-reports/data-mining-market",
+            "date": "2026",
+            "relevance": "Mematahkan narasi 'data mining sudah digantikan AI'"
+          },
+          {
+            "headline": "Pasar deteksi fraud berbasis AI di Indonesia diproyeksikan naik ke USD 2,84 miliar pada 2031",
+            "url": "https://www.kenresearch.com/indonesia-ai-in-financial-fraud-detection-market",
+            "date": "2026",
+            "relevance": "Use case paling relevan dan dekat untuk audiens Indonesia"
+          },
+          {
+            "headline": "Kesadaran UU PDP meningkat; sanksi pidana dan denda administratif mulai dibahas terbuka",
+            "url": "https://www.bdo.co.id/en-gb/insights/introduction-of-the-official-personal-data-protection-act-(uu-pdp)",
+            "date": "2025-2026",
+            "relevance": "Menghubungkan data mining dengan hak privasi penonton"
+          }
+        ],
+        "active_discussions": [
+          {
+            "platform": "reddit",
+            "topic_or_url": "https://www.reddit.com/r/explainlikeimfive/comments/1bq62qv/eli5_data_mining/",
+            "sentiment": "Bingung \u2014 'data mining' dipakai untuk kripto, game, dan analitik sekaligus",
+            "key_quotes": [
+              "Can someone explain data mining digital currency to me? I've read so much and I truly don't understand it.",
+              "Who started to use the term datamining wrong"
+            ]
+          },
+          {
+            "platform": "reddit",
+            "topic_or_url": "https://www.reddit.com/r/explainlikeimfive/comments/kwc7bl/eli5_whats_the_difference_between_data_mining_and",
+            "sentiment": "Frustrasi karena istilah terasa sama",
+            "key_quotes": [
+              "To me, both look the same. Both are used to find patterns in data."
+            ]
+          }
+        ],
+        "timeliness_window": "evergreen"
+      },
+      "data_points": [
+        {
+          "claim": "Pasar data mining global bernilai USD 1,66 miliar pada 2026 dan diproyeksikan mencapai USD 2,82 miliar pada 2031 (CAGR 11,25%).",
+          "source_url": "https://www.mordorintelligence.com/industry-reports/data-mining-market",
+          "source_name": "Mordor Intelligence, Data Mining Market Report",
+          "credibility": "secondary_source",
+          "surprise_factor": "notable",
+          "usable_as": "stat_card, hook untuk angle 'AI tidak menggantikan data mining'"
+        },
+        {
+          "claim": "Pasar big data global diperkirakan USD 324,59 miliar pada 2026 dan USD 516,29 miliar pada 2031.",
+          "source_url": "https://www.marketsandmarkets.com/Market-Reports/big-data-market-1068.html",
+          "source_name": "MarketsandMarkets, Big Data Market Report 2026-2031",
+          "credibility": "secondary_source",
+          "surprise_factor": "expected",
+          "usable_as": "stat_card pembanding skala"
+        },
+        {
+          "claim": "Pasar AI untuk deteksi fraud keuangan di Indonesia bernilai USD 1,24 miliar pada 2025 dan diproyeksikan USD 2,84 miliar pada 2031 (CAGR 14,81%).",
+          "source_url": "https://www.kenresearch.com/indonesia-ai-in-financial-fraud-detection-market",
+          "source_name": "Ken Research, Indonesia AI in Financial Fraud Detection Market 2026-2031",
+          "credibility": "secondary_source",
+          "surprise_factor": "notable",
+          "usable_as": "script_anchor untuk use case lokal, stat_card"
+        },
+        {
+          "claim": "Tim data Target membuat 'pregnancy prediction score' dari sekitar 25 produk yang dibeli pelanggan, lalu mengirim kupon bayi ke rumah yang belum tentu sudah memberi tahu keluarganya.",
+          "source_url": "https://www.forbes.com/sites/kashmirhill/2012/02/16/how-target-figured-out-a-teen-girl-was-pregnant-before-her-father-did",
+          "source_name": "Forbes / The New York Times (Charles Duhigg, 2012)",
+          "credibility": "secondary_source",
+          "surprise_factor": "surprising",
+          "usable_as": "hook, narrative anchor"
+        },
+        {
+          "claim": "Studi Osco Drug (1992) menganalisis 1,2 juta keranjang belanja di 25 toko dan menemukan lebih dari 20 pasangan produk, termasuk bir dan popok antara pukul 17.00-19.00.",
+          "source_url": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx",
+          "source_name": "TDWI, 'Beer and Diapers: The Impossible Correlation'",
+          "credibility": "secondary_source",
+          "surprise_factor": "counterintuitive",
+          "usable_as": "hook, myth_busting anchor"
+        },
+        {
+          "claim": "Korelasi bir-popok sebesar 0,95 yang dikutip banyak orang justru muncul karena peritel menata bir di sebelah popok setelah membaca cerita itu \u2014 mereka menciptakan sinyal yang kemudian dipakai untuk memvalidasi sinyal.",
+          "source_url": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx",
+          "source_name": "TDWI / Mark Madsen (Third Nature)",
+          "credibility": "secondary_source",
+          "surprise_factor": "counterintuitive",
+          "usable_as": "closing_punch, plot twist"
+        },
+        {
+          "claim": "UU PDP Indonesia (UU No. 27/2022) memberi sanksi pidana penjara hingga 4-6 tahun dan denda Rp4-6 miliar, plus sanksi administratif hingga 2% dari pendapatan tahunan.",
+          "source_url": "https://www.bdo.co.id/en-gb/insights/introduction-of-the-official-personal-data-protection-act-(uu-pdp)",
+          "source_name": "BDO Indonesia, Introduction of UU PDP",
+          "credibility": "secondary_source",
+          "surprise_factor": "surprising",
+          "usable_as": "closing_punch untuk angle privasi"
+        },
+        {
+          "claim": "Untuk d item, jumlah aturan asosiasi yang mungkin adalah 3^d - 2^(d+1) + 1 \u2014 dengan hanya 4 item saja sudah ada 50 aturan, dan sebagian besar tidak berguna.",
+          "source_url": "https://www.massey.ac.nz/~jcmarsha/161324/notes/association-rule-mining.html",
+          "source_name": "Massey University, Association Rule Mining notes",
+          "credibility": "primary_source",
+          "surprise_factor": "surprising",
+          "usable_as": "stat_card, penjelasan kenapa pola palsu mudah muncul"
+        },
+        {
+          "claim": "Data dredging/p-hacking: menjalankan banyak uji statistik pada data yang sama lalu hanya melaporkan yang signifikan secara drastis menaikkan risiko temuan palsu.",
+          "source_url": "https://en.wikipedia.org/wiki/Data_dredging",
+          "source_name": "Wikipedia, Data dredging",
+          "credibility": "secondary_source",
+          "surprise_factor": "notable",
+          "usable_as": "script_anchor untuk bagian verifikasi"
+        }
+      ],
+      "audience_insights": {
+        "common_questions": [
+          "Apa bedanya data mining dan machine learning?",
+          "Apakah data mining itu sama dengan menambang bitcoin?",
+          "Apakah data mining masih relevan di era AI generatif?",
+          "Apakah data mining melanggar privasi saya?",
+          "Kenapa data mining butuh data yang sangat banyak?",
+          "Kalau datanya jelek, hasilnya bagaimana?"
+        ],
+        "misconceptions": [
+          {
+            "myth": "Data mining = menambang bitcoin atau kripto",
+            "reality": "Tidak ada hubungannya. Bitcoin mining adalah kompetisi komputasi untuk memvalidasi transaksi; data mining adalah mencari pola dalam data.",
+            "source": "https://www.reddit.com/r/explainlikeimfive/comments/1bq62qv/eli5_data_mining/"
+          },
+          {
+            "myth": "Data mining langsung memberi prediksi instan",
+            "reality": "Data mining adalah proses bertahap: pahami masalah, bersihkan data, cari pola, uji, baru ambil keputusan.",
+            "source": "https://technologymagazine.com/data-and-data-analytics/five-myths-data-mining"
+          },
+          {
+            "myth": "Data mining dan machine learning itu hal yang sama",
+            "reality": "Data mining menemukan pola yang sudah ada di data historis; machine learning membangun model yang bisa memprediksi data baru. Keduanya sering dipakai bersama.",
+            "source": "https://bernardmarr.com/what-is-the-difference-between-data-mining-and-machine-learning"
+          },
+          {
+            "myth": "Cerita bir dan popok adalah bukti nyata keajaiban data mining",
+            "reality": "Studi Osco menemukan korelasi yang sangat tipis dan tidak pernah dipakai untuk mengubah tata letak. Angka korelasi 0,95 yang terkenal muncul karena peritel menata ulang rak setelah membaca ceritanya.",
+            "source": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx"
+          }
+        ],
+        "knowledge_level": "Audiens umum mengenal 'data mining' sebagai buzzword dari iklan big data dan kripto. Mereka belum tahu bahwa prosesnya bertahap, bahwa sebagian besar waktu dipakai untuk membersihkan data, dan bahwa pola bisa sangat menyesatkan.",
+        "pain_points": [
+          "Istilah data mining, data analytics, machine learning, dan AI terasa saling tumpang tindih",
+          "Takut data pribadi disalahgunakan tapi tidak tahu haknya",
+          "Penjelasan yang ada terlalu teknis atau terlalu korporat",
+          "Contoh yang dipakai (bir-popok) terdengar keren tapi tidak jelas benar atau tidak"
+        ]
+      },
+      "expert_voices": [
+        {
+          "name": "Mark Madsen",
+          "title_or_affiliation": "Third Nature, analis data",
+          "position": "Cerita bir-popok bukan sepenuhnya mitos, tetapi nilai analitisnya tidak punya dasar statistik yang kuat; sebagian peritel justru menciptakan korelasi itu sendiri.",
+          "source_url": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx",
+          "contrarian": true
+        },
+        {
+          "name": "Andrew Pole",
+          "title_or_affiliation": "Statistician, Target (2012)",
+          "position": "Model pregnancy prediction score dibangun dari sekitar 25 produk untuk mengidentifikasi pelanggan hamil lebih awal.",
+          "source_url": "https://www.forbes.com/sites/kashmirhill/2012/02/16/how-target-figured-out-a-teen-girl-was-pregnant-before-her-father-did",
+          "contrarian": false
+        }
+      ],
+      "angles_discovered": [
+        {
+          "name": "Bir, Popok, dan Mitos Data Mining",
+          "hook": "Cerita bir dan popok diajarkan di kampus bisnis seluruh dunia. Masalahnya: datanya tidak pernah membuktikannya.",
+          "type": "contrarian",
+          "why_now": "Mitos ini masih jadi contoh nomor satu di kelas dan artikel, padahal investigasi TDWI menunjukkan korelasinya tipis dan angka 0,95 justru diciptakan oleh peritel sendiri.",
+          "grounded_in": [
+            "Studi Osco 1,2 juta keranjang, korelasi 17.00-19.00",
+            "Korelasi 0,95 diciptakan oleh penataan rak",
+            "Mitos 'data mining memberi prediksi instan'"
+          ]
+        },
+        {
+          "name": "60 Detik dari Struk ke Keputusan",
+          "hook": "Setiap struk belanjamu masuk ke mesin yang mengubah 1,2 juta transaksi jadi satu keputusan.",
+          "type": "data_driven",
+          "why_now": "Audiens umum tidak pernah melihat bagian membosankan dari data mining \u2014 dan justru di situ letak pekerjaannya.",
+          "grounded_in": [
+            "CRISP-DM enam fase",
+            "Empat tipe tugas: asosiasi, clustering, klasifikasi, regresi",
+            "Studi 1,2 juta keranjang Osco"
+          ]
+        },
+        {
+          "name": "Toko yang Tahu Sebelum Ayahnya",
+          "hook": "Sebuah toko mengirim kupon bayi ke seorang remaja. Ayahnya marah. Beberapa minggu kemudian, ayahnya tahu kenapa.",
+          "type": "narrative",
+          "why_now": "Kesadaran UU PDP meningkat dan sanksinya nyata; cerita Target adalah pintu masuk paling kuat dari rasa ingin tahu ke hak privasi.",
+          "grounded_in": [
+            "Pregnancy prediction score dari ~25 produk",
+            "Sanksi UU PDP Rp4-6 miliar dan 2% pendapatan tahunan",
+            "Pasar deteksi fraud Indonesia USD 1,24 miliar"
+          ]
+        },
+        {
+          "name": "Data Mining Tidak Digantikan AI",
+          "hook": "Semua orang bilang AI sudah menggantikan data mining. Pasar data mining justru tumbuh 11% setahun.",
+          "type": "trending",
+          "why_now": "Hype AI generatif membuat banyak orang menganggap data mining usang, sementara angka pasar dan use case fraud detection menunjukkan sebaliknya.",
+          "grounded_in": [
+            "Pasar data mining USD 1,66 miliar 2026, CAGR 11,25%",
+            "Kebingungan data mining vs machine learning di Reddit",
+            "Pasar fraud detection Indonesia USD 1,24 miliar"
+          ]
+        },
+        {
+          "name": "Kenapa Pola Bisa Menipu Dirimu Sendiri",
+          "hook": "Dengan empat item saja, ada 50 aturan yang mungkin. Sebagian besar palsu.",
+          "type": "evergreen",
+          "why_now": "Rumus 3^d dan fenomena p-hacking menjelaskan kenapa data mining tanpa verifikasi menghasilkan cerita indah yang salah.",
+          "grounded_in": [
+            "Rumus 3^d - 2^(d+1) + 1",
+            "Data dredging dan p-hacking",
+            "Kasus korelasi 0,95 yang diciptakan sendiri"
+          ]
+        }
+      ],
+      "visual_references": [
+        {
+          "description": "Motion graphics vertikal dengan tipografi besar dan potongan cepat, angka muncul sebagai objek fisik",
+          "url": "https://www.youtube.com/watch?v=V1wCmqyxjY4",
+          "what_works": "Satu ide per potongan, teks jadi pembawa cerita utama, cocok ditonton tanpa suara"
+        },
+        {
+          "description": "Estetika bukti/arsip: struk, grafik, potongan berita ditempel seperti papan investigasi",
+          "url": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx",
+          "what_works": "Membuat klaim terasa bisa diperiksa, bukan sekadar narasi"
+        },
+        {
+          "description": "Diagram alur data gelap dengan node dan garis menyala",
+          "url": "https://www.databricks.com/blog/what-is-data-mining",
+          "what_works": "Memvisualkan proses abstrak jadi perjalanan yang bisa diikuti"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tdwi.org/articles/2016/11/15/beer-and-diapers-impossible-correlation.aspx",
+          "title": "Beer and Diapers: The Impossible Correlation (TDWI)",
+          "used_for": "Mitos bir-popok, studi Osco, asal korelasi 0,95",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.forbes.com/sites/kashmirhill/2012/02/16/how-target-figured-out-a-teen-girl-was-pregnant-before-her-father-did",
+          "title": "How Target Figured Out A Teen Girl Was Pregnant Before Her Father Did (Forbes)",
+          "used_for": "Studi kasus Target, pregnancy prediction score",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.mordorintelligence.com/industry-reports/data-mining-market",
+          "title": "Data Mining Market Size, Competitive Landscape, Growth Trends 2031 (Mordor Intelligence)",
+          "used_for": "Ukuran pasar dan CAGR",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.kenresearch.com/indonesia-ai-in-financial-fraud-detection-market",
+          "title": "Indonesia AI in Financial Fraud Detection Market 2026-2031 (Ken Research)",
+          "used_for": "Use case lokal dan ukuran pasar",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.bdo.co.id/en-gb/insights/introduction-of-the-official-personal-data-protection-act-(uu-pdp)",
+          "title": "Introduction of the Official Personal Data Protection Act (UU PDP) (BDO Indonesia)",
+          "used_for": "Sanksi UU PDP",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.massey.ac.nz/~jcmarsha/161324/notes/association-rule-mining.html",
+          "title": "Chapter 8 Association rule mining (Massey University)",
+          "used_for": "Rumus jumlah aturan asosiasi",
+          "reliability": "primary"
+        },
+        {
+          "url": "https://technologymagazine.com/data-and-data-analytics/five-myths-data-mining",
+          "title": "Five myths of data mining (Technology Magazine)",
+          "used_for": "Mitos prediksi instan",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://bernardmarr.com/what-is-the-difference-between-data-mining-and-machine-learning",
+          "title": "What Is The Difference Between Data Mining And Machine Learning (Bernard Marr)",
+          "used_for": "Distingsi data mining vs machine learning",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Data_dredging",
+          "title": "Data dredging (Wikipedia)",
+          "used_for": "P-hacking dan temuan palsu",
+          "reliability": "secondary"
+        },
+        {
+          "url": "https://www.reddit.com/r/explainlikeimfive/comments/1bq62qv/eli5_data_mining/",
+          "title": "ELI5: Data mining (r/explainlikeimfive)",
+          "used_for": "Kebingungan publik soal istilah",
+          "reliability": "anecdotal"
+        }
+      ],
+      "research_summary": "Temuan paling kuat: contoh data mining paling terkenal di dunia \u2014 bir dan popok \u2014 justru contoh paling buruk. Studi Osco 1992 menemukan korelasi yang sangat tipis dari 1,2 juta keranjang belanja dan tidak pernah mengubah keputusan; angka korelasi 0,95 yang dikutip di mana-mana muncul karena peritel menata bir di sebelah popok setelah membaca cerita itu. Ini memberi video kita plot twist yang jarang dibahas konten Indonesia: data mining bukan mesin kebenaran, melainkan proses bertahap yang bisa menipu dirinya sendiri jika polanya tidak diuji. Dikombinasikan dengan konteks lokal (pasar deteksi fraud Indonesia USD 1,24 miliar, sanksi UU PDP Rp4-6 miliar), kita punya sudut cerita yang spesifik, mengejutkan, dan relevan.",
+      "metadata": {
+        "searches_executed": 11,
+        "audience": "umum Indonesia",
+        "platform": "Shorts 60 detik 9:16",
+        "language": "id-ID"
+      }
+    }
+  },
+  "review": {
+    "verdict": "pass",
+    "findings": [
+      {
+        "severity": "suggestion",
+        "note": "Sudut bir-popok punya potensi retention tinggi namun perlu diuji apakah terlalu abstrak untuk 60 detik."
+      }
+    ]
+  },
+  "cost_snapshot": {
+    "total_spent_usd": 0.0
+  },
+  "metadata": {
+    "searches": 11,
+    "stage_note": "Gate G1 lulus: 9 data poin, 5 angle, 10 sumber."
+  }
+}
